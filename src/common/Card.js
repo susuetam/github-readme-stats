@@ -1,6 +1,10 @@
 // @ts-check
 
 import { encodeHTML } from "./html.js";
+import {
+  ARI_W9500_BOLD,
+  ARI_W9500_REGULAR,
+} from "./fonts.js";
 import { flexLayout } from "./render.js";
 
 class Card {
@@ -219,8 +223,20 @@ class Card {
         <title id="titleId">${this.a11yTitle}</title>
         <desc id="descId">${this.a11yDesc}</desc>
         <style>
+          @font-face {
+            font-family: 'Ari-W9500';
+            src: url(data:font/woff2;base64,${ARI_W9500_REGULAR}) format('woff2');
+            font-weight: 400;
+            font-style: normal;
+          }
+          @font-face {
+            font-family: 'Ari-W9500';
+            src: url(data:font/woff2;base64,${ARI_W9500_BOLD}) format('woff2');
+            font-weight: 700;
+            font-style: normal;
+          }
           .header {
-            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+            font: 600 18px 'Ari-W9500', 'Segoe UI', Ubuntu, Sans-Serif;
             fill: ${this.colors.titleColor};
             animation: fadeInAnimation 0.8s ease-in-out forwards;
           }
